@@ -15,9 +15,17 @@ import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
 
+/**
+ * Helper class for Word Ladder.
+ */
 public class WordLadder {
+    /** 
+     * Finds list of all words of a specified difficulty.
+     * 
+     * @param difficulty specified difficulty
+     * @return list of all words at specific difficulty
+     */
     public static String[] getWordList(int difficulty) {
-        //String filePath = "src\\main\\java\\com\\wordgames\\WordBanks\\" + (difficulty == 0 ? "easy" : (difficulty == 1 ? "medium" : "hard")) + ".txt"; // path to text file
         Path filePath = Paths.get(System.getProperty("user.dir"), "WordBanks\\" + (difficulty == 0 ? "easy" : (difficulty == 1 ? "medium" : "hard")) + ".txt");
         
         List<String> lines = new ArrayList<>();
@@ -40,6 +48,13 @@ public class WordLadder {
         return lines.toArray(new String[0]);
     }
 
+    /** 
+     * Checks if two strings are one letter apart.
+     * 
+     * @param s1 first string
+     * @param s2 second string
+     * @return whether or not the two words are one letter apart 
+     */
     private static boolean oneLetterOff(String s1, String s2) {
         boolean oneOff = false;
         for (int i = 0; i < s1.length(); i++)
@@ -52,6 +67,12 @@ public class WordLadder {
         return oneOff; // Must be exactly one difference
     }
 
+    /** 
+     * Finds all pairs of words at a specified difficulty that are one letter apart from each other.
+     * 
+     * @param difficulty specified difficulty
+     * @return list of all one-letter-apart pairs
+     */
     public static String[] getPairs(int difficulty) {
         String[] words = getWordList(difficulty);
         List<String> pairs = new ArrayList<>();
@@ -67,6 +88,12 @@ public class WordLadder {
         return pairs.toArray(new String[0]); 
     }
 
+    /** 
+     * Generates all possible chain of words, each word being one letter apart from the adjacent word(s), at a specified dificulty.
+     * 
+     * @param difficulty specified difficulty
+     * @return list of all valid word chains
+     */
     public static String[] generateLadder(int difficulty) {
         String[] words = WordLadder.getWordList(difficulty);
 
@@ -103,16 +130,32 @@ public class WordLadder {
         return result.toArray(new String[0]);
     }
 
+    /**
+     * Stores a neighboring word and the position of the letter that differs.
+     */
     private static class Neighbor {
         String word;
         int position;
 
+        /**
+         * Creates a neighboring word with its differing letter position.
+         * 
+         * @param word neighboring word
+         * @param position position of the differing letter
+         */
         Neighbor(String word, int position) {
             this.word = word;
             this.position = position;
         }
     }
 
+    /** 
+     * Builds a graph connecting all words that are one letter apart.
+     * 
+     * @param wordSet set of words to include in the graph
+     * @param n length of each word
+     * @return graph mapping each word to its neighboring words
+     */
     private static Map<String, List<Neighbor>> buildGraph(Set<String> wordSet, int n) {
         Map<String, List<Neighbor>> graph = new HashMap<>();
         Map<String, List<String>> patterns = new HashMap<>();
@@ -153,6 +196,18 @@ public class WordLadder {
         return graph;
     }
 
+    /** 
+     * Generates all valid word chains starting from a specified word.
+     * 
+     * @param current current word in the chain
+     * @param previousPosition position changed in the previous step
+     * @param graph graph of neighboring words
+     * @param chain current word chain
+     * @param chainSet set of words already in the chain
+     * @param result list of all valid word chains
+     * @param shorterConnections cached shorter connections for each starting word
+     * @param n length of each word
+     */
     private static void generateChains(
         String current,
         int previousPosition,
@@ -204,6 +259,14 @@ public class WordLadder {
         }
     }
 
+    /** 
+     * Finds all words connected to a starting word by fewer than n steps.
+     * 
+     * @param start starting word for the search
+     * @param graph graph of neighboring words
+     * @param n length of each word
+     * @return set of words reachable in fewer than n steps
+     */
     private static Set<String> findShorterConnections(String start, Map<String, List<Neighbor>> graph, int n) {
         Set<String> visited = new HashSet<>();
         Queue<String> queue = new ArrayDeque<>();

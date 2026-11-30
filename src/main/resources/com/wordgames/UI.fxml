@@ -5,7 +5,10 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.effect.Blend?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -13,14 +16,15 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane focusTraversable="true" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="640.0" styleClass="background" stylesheets="@stylesheet.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.wordgames.MainSceneController">
+<AnchorPane focusTraversable="true" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="@stylesheet.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.wordgames.MainSceneController">
    <children>
+      <Pane fx:id="background" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
       <BorderPane fx:id="difficultyMenu" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <center>
             <VBox alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="250.0" spacing="10.0" BorderPane.alignment="CENTER">
@@ -60,41 +64,37 @@
       </BorderPane>
       <BorderPane fx:id="titleScreen" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <center>
-            <Button fx:id="playButton" mnemonicParsing="false" onAction="#closeTitleScreen" stylesheets="@stylesheet.css" text="Play" textFill="#ee0d0d" BorderPane.alignment="CENTER">
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor>
-               <BorderPane.margin>
-                  <Insets bottom="10.0" />
-               </BorderPane.margin>
-            </Button>
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Label alignment="BASELINE_CENTER" styleClass="header1" stylesheets="@stylesheet.css" text="Word Games" textAlignment="CENTER" textOverrun="CLIP">
+                     <font>
+                        <Font name="Arial" size="12.0" />
+                     </font>
+                  </Label>
+                  <Button fx:id="playButton" mnemonicParsing="false" onAction="#closeTitleScreen" stylesheets="@stylesheet.css" text="Play">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button fx:id="leaderboardButton" layoutX="618.0" layoutY="408.0" mnemonicParsing="false" onAction="#openLeaderboards" stylesheets="@stylesheet.css" text="View Leaderboards">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button fx:id="themeSelect" focusTraversable="false" mnemonicParsing="false" onAction="#openThemeSelect" stylesheets="@stylesheet.css" text="Select Theme" />
+                  <Button fx:id="creditsButton" focusTraversable="false" layoutX="582.0" layoutY="461.0" mnemonicParsing="false" onAction="#openCredits" stylesheets="@stylesheet.css" text="Credits" />
+               </children>
+            </VBox>
          </center>
-         <top>
-            <Label alignment="BASELINE_CENTER" styleClass="header1" stylesheets="@stylesheet.css" text="Word Games" textAlignment="CENTER" textOverrun="CLIP" BorderPane.alignment="CENTER">
-               <font>
-                  <Font name="Arial" size="12.0" />
-               </font>
-               <BorderPane.margin>
-                  <Insets />
-               </BorderPane.margin>
-            </Label>
-         </top>
       </BorderPane>
       <BorderPane fx:id="gameSelectMenu" prefHeight="200.0" prefWidth="200.0" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <center>
-            <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <HBox alignment="CENTER" BorderPane.alignment="CENTER">
                <children>
-                  <BorderPane prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS">
+                  <BorderPane HBox.hgrow="ALWAYS">
                      <top>
                         <Label styleClass="header2" stylesheets="@stylesheet.css" text="Word Ladder" BorderPane.alignment="CENTER" />
                      </top>
-                     <bottom>
-                        <Button fx:id="playWordLadder" mnemonicParsing="false" onAction="#startWordLadder" stylesheets="@stylesheet.css" text="Play Word Ladder" BorderPane.alignment="BOTTOM_CENTER">
-                           <BorderPane.margin>
-                              <Insets bottom="10.0" top="10.0" />
-                           </BorderPane.margin>
-                        </Button>
-                     </bottom>
                      <center>
                         <GridPane fx:id="easyGrid" alignment="CENTER" pickOnBounds="false" BorderPane.alignment="CENTER">
                            <columnConstraints>
@@ -124,18 +124,25 @@
                            </children>
                         </GridPane>
                      </center>
+                     <bottom>
+                        <VBox alignment="CENTER" fillWidth="false" spacing="5.0" BorderPane.alignment="CENTER">
+                           <children>
+                              <Label styleClass="instructions" text="Easy: 1:00 and +10 points per ladder, Medium: 2:00 and +15 points per ladder, Hard: 3:00 and +20 points per ladder. Solve as many ladders as you can before the time runs out." textAlignment="CENTER" wrapText="true" />
+                              <Button fx:id="playWordLadder" mnemonicParsing="false" onAction="#startWordLadder" stylesheets="@stylesheet.css" text="Play Word Ladder" />
+                           </children>
+                           <padding>
+                              <Insets left="5.0" right="5.0" top="5.0" />
+                           </padding>
+                           <BorderPane.margin>
+                              <Insets />
+                           </BorderPane.margin>
+                        </VBox>
+                     </bottom>
                   </BorderPane>
-                  <BorderPane prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS">
+                  <BorderPane>
                      <top>
                         <Label styleClass="header2" stylesheets="@stylesheet.css" text="Jumble" BorderPane.alignment="CENTER" />
                      </top>
-                     <bottom>
-                        <Button fx:id="playJumble" mnemonicParsing="false" onAction="#startJumble" stylesheets="@stylesheet.css" text="Play Jumble" BorderPane.alignment="BOTTOM_CENTER">
-                           <BorderPane.margin>
-                              <Insets bottom="10.0" top="10.0" />
-                           </BorderPane.margin>
-                        </Button>
-                     </bottom>
                      <center>
                         <VBox fx:id="easyJumble" alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="200.0" prefWidth="156.0" spacing="3.0" stylesheets="@stylesheet.css" BorderPane.alignment="CENTER">
                            <children>
@@ -245,23 +252,148 @@
                            </children>
                         </VBox>
                      </center>
+                     <bottom>
+                        <VBox alignment="CENTER" fillWidth="false" spacing="5.0" BorderPane.alignment="CENTER">
+                           <children>
+                              <Label styleClass="instructions" text="Easy: 1:30 and +20 points per ladder, Medium: 3:00 and +30 points per ladder, Hard: 4:30 and +40 points per ladder. Solve as many ladders as you can before the time runs out." textAlignment="CENTER" wrapText="true" />
+                              <Button fx:id="playJumble" mnemonicParsing="false" onAction="#startJumble" stylesheets="@stylesheet.css" text="Play Jumble" />
+                           </children>
+                           <padding>
+                              <Insets left="5.0" right="5.0" top="5.0" />
+                           </padding>
+                        </VBox>
+                     </bottom>
                   </BorderPane>
                </children>
             </HBox>
          </center>
          <bottom>
-            <StackPane prefHeight="55.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER">
                <children>
-                  <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="5.0">
+                  <Button fx:id="difficultyButton" focusTraversable="false" mnemonicParsing="false" onAction="#openDifficultySelect" stylesheets="@stylesheet.css" text="Select Difficulty" />
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" top="10.0" />
+               </padding>
+            </HBox>
+         </bottom>
+      </BorderPane>
+      <BorderPane fx:id="themesPane" prefHeight="200.0" prefWidth="200.0" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <bottom>
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Button fx:id="exitThemes" focusTraversable="false" mnemonicParsing="false" onAction="#openTitleScreen" stylesheets="@stylesheet.css" text="Exit" />
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" top="10.0" />
+               </padding>
+            </HBox>
+         </bottom>
+         <center>
+            <ScrollPane fitToHeight="true" fitToWidth="true" focusTraversable="false" hbarPolicy="NEVER" hmax="0.0" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="200.0" BorderPane.alignment="CENTER">
+               <content>
+                  <VBox fx:id="themes" alignment="CENTER" spacing="10.0">
                      <children>
-                        <Button fx:id="difficultyButton" focusTraversable="false" mnemonicParsing="false" onAction="#openDifficultySelect" stylesheets="@stylesheet.css" text="Select Difficulty" />
+                        <Button layoutX="20.0" layoutY="59.0" mnemonicParsing="false" text="Default" />
+                        <Button layoutX="65.0" layoutY="89.0" mnemonicParsing="false" text="Evening Vibe" />
+                        <Button mnemonicParsing="false" text="Space" />
                      </children>
                      <padding>
-                        <Insets bottom="10.0" left="10.0" top="10.0" />
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                      </padding>
-                  </HBox>
+                  </VBox>
+               </content>
+               <BorderPane.margin>
+                  <Insets />
+               </BorderPane.margin>
+            </ScrollPane>
+         </center>
+         <top>
+            <Label alignment="BASELINE_CENTER" styleClass="header1" stylesheets="@stylesheet.css" text="Theme Selection" textAlignment="CENTER" textOverrun="CLIP" BorderPane.alignment="CENTER">
+               <font>
+                  <Font name="Arial" size="12.0" />
+               </font>
+            </Label>
+         </top>
+      </BorderPane>
+      <BorderPane fx:id="leaderboardPane" prefHeight="200.0" prefWidth="200.0" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <top>
+            <Label alignment="BASELINE_CENTER" styleClass="header1" stylesheets="@stylesheet.css" text="Leaderboards" textAlignment="CENTER" textOverrun="CLIP" BorderPane.alignment="CENTER">
+               <font>
+                  <Font name="Arial" size="12.0" />
+               </font>
+            </Label>
+         </top>
+         <bottom>
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Button fx:id="exitLeaderboard" focusTraversable="false" mnemonicParsing="false" onAction="#openTitleScreen" stylesheets="@stylesheet.css" text="Exit" />
                </children>
-            </StackPane>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" top="10.0" />
+               </padding>
+            </HBox>
+         </bottom>
+         <center>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="30.0" BorderPane.alignment="CENTER">
+               <children>
+                  <BorderPane minWidth="250.0" prefWidth="250.0">
+                     <center>
+                        <ScrollPane fitToHeight="true" fitToWidth="true" focusTraversable="false" hbarPolicy="NEVER" hmax="0.0" prefHeight="200.0" prefWidth="250.0" BorderPane.alignment="CENTER">
+                           <content>
+                              <TableView fx:id="wordLadderTable" focusTraversable="false">
+                                <columns>
+                                  <TableColumn fx:id="wordLadderNames" editable="false" minWidth="-1.0" prefWidth="-1.0" text="Name" />
+                                  <TableColumn fx:id="wordLadderScores" editable="false" minWidth="-1.0" prefWidth="-1.0" sortType="DESCENDING" text="Score" />
+                                </columns>
+                                 <columnResizePolicy>
+                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                 </columnResizePolicy>
+                              </TableView>
+                           </content>
+                        </ScrollPane>
+                     </center>
+                     <top>
+                        <Label styleClass="leaderboard-label" text="Word Ladder" BorderPane.alignment="CENTER" />
+                     </top>
+                  </BorderPane>
+                  <BorderPane maxWidth="250.0" minWidth="250.0" prefWidth="250.0">
+                     <center>
+                        <ScrollPane fitToHeight="true" fitToWidth="true" focusTraversable="false" hbarPolicy="NEVER" hmax="0.0" prefHeight="200.0" prefWidth="250.0" BorderPane.alignment="CENTER">
+                           <content>
+                              <TableView fx:id="jumbleTable" focusTraversable="false">
+                                 <columns>
+                                    <TableColumn fx:id="jumbleNames" editable="false" minWidth="-1.0" prefWidth="-1.0" text="Name" />
+                                    <TableColumn fx:id="jumbleScores" editable="false" minWidth="-1.0" prefWidth="-1.0" sortType="DESCENDING" text="Score" />
+                                 </columns>
+                                 <columnResizePolicy>
+                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                 </columnResizePolicy>
+                              </TableView>
+                           </content>
+                        </ScrollPane>
+                     </center>
+                     <top>
+                        <Label styleClass="leaderboard-label" text="Jumble" BorderPane.alignment="CENTER" />
+                     </top>
+                  </BorderPane>
+               </children>
+            </HBox>
+         </center>
+      </BorderPane>
+      <BorderPane fx:id="creditsPane" prefHeight="200.0" prefWidth="200.0" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <center>
+            <Label alignment="CENTER" focusTraversable="false" styleClass="credits" text="Programming and UI Design: Dillon McCants&#10;Music and SFX: Daylin Jackson, Dillon McCants&#10;Testers: Luke Hayden, Zamiyah Hill&#10;Pictures: pexels.com" textAlignment="CENTER" wrapText="true" BorderPane.alignment="CENTER" />
+         </center>
+         <bottom>
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Button fx:id="exitCredits" focusTraversable="false" mnemonicParsing="false" onAction="#openTitleScreen" stylesheets="@stylesheet.css" text="Exit" />
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" top="10.0" />
+               </padding>
+            </HBox>
          </bottom>
       </BorderPane>
    </children>

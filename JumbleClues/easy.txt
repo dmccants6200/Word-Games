@@ -293,6 +293,7 @@ The children explored a rocky ___ near the river.:pit
 A tiny seed ___ floated across the garden.:pod
 Don't squeeze the balloon to hard or else it'll ___.:pop
 Dad stirred the soup in a large cooking ___ .:pot
+I had to ___ open the door because it was locked.:pry
 We met our friends at a neighborhood ___ for dinner.:pub
 The little ___ followed its owner around the yard.:pug
 The woman told her friend a funny ___.:pun
@@ -382,7 +383,6 @@ The athlete practiced for a ___athlon that included three different events.:tri
 I will ___ my best to finish the assignment on time.:try
 She filled the bathtub with warm water and bubbles in the ___ .:tub
 The strong dog managed to ___ the leash away from its owner.:tug
-He felt a pain in his ___ after eating too much candy.:tum
 Dad wore a black ___ to the formal dinner.:tux
 The twins were excited to turn ___ years old.:two
 The crowd cheered when the ___ stepped onto the stage.:ump

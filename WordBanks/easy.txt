@@ -293,6 +293,7 @@ pit
 pod
 pop
 pot
+pry
 pub
 pug
 pun
@@ -382,7 +383,6 @@ tri
 try
 tub
 tug
-tum
 tux
 two
 ump

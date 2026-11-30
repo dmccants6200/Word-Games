@@ -93,6 +93,7 @@ colt
 coma
 come
 copy
+core
 cosy
 cowl
 crag

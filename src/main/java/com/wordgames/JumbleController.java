@@ -1,6 +1,11 @@
 package com.wordgames;
 
+import java.io.BufferedWriter;
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -16,6 +21,7 @@ import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -25,28 +31,42 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.effect.GaussianBlur;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.shape.Circle;
 import javafx.scene.transform.Rotate;
 import javafx.stage.Stage;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 
+/** 
+ * Main controller for Jumble UI.
+ */
 public class JumbleController {
-    ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
+    ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+
+    Media correctSFX = new Media(new File(System.getProperty("user.dir") + "\\src\\main\\resources\\com\\wordgames\\music\\winSFX.wav").toURI().toString());
+    Media finishSFX = new Media(new File(System.getProperty("user.dir") + "\\src\\main\\resources\\com\\wordgames\\music\\Finish.wav").toURI().toString());
 
     @FXML
-    private VBox easyJumble, mediumJumble, hardJumble;
+    private Pane background;
 
     @FXML
-    private Label clueLabel;
+    private VBox easyJumble, mediumJumble, hardJumble, currentJumble;
 
     @FXML
-    private GridPane easyClue, mediumClue, hardClue;
+    private Label clueLabel, score, timer, paneTitle, paneContent;
+
+    @FXML
+    private GridPane easyClue, mediumClue, hardClue, currentClue;
 
     @FXML
     private DialogPane winDialog;
@@ -58,14 +78,25 @@ public class JumbleController {
     private StackPane gamePane;
 
     @FXML
-    private BorderPane cluePane;
+    private BorderPane cluePane, initialsPane;
 
     @FXML
-    private Button helpButton, viewResults;
+    private TextField initialsField;
 
+    @FXML
+    private Button helpButton, viewResults, enterInitials;
+
+    /** 
+     * Returns to main menu.
+     * 
+     * @param event JavaFX event
+     * @throws IOException handles errors
+     */
     @FXML
     void exitToMenu(ActionEvent event) throws IOException {
         if (initializing) return;
+        timeline.stop();
+        timeline = null;
         FXMLLoader mainUI = new FXMLLoader(App.class.getResource("UI.fxml"));
         double x = ((Node)event.getSource()).getScene().getWidth(), y = ((Node)event.getSource()).getScene().getHeight();
 
@@ -80,32 +111,164 @@ public class JumbleController {
         stage.show();
     }
 
+    /** 
+     * Opens help menu.
+     */
     @FXML
-    void openHelp(ActionEvent event) {
+    void openHelp() {
         help.setVisible(!help.isVisible());
     }
 
-    GaussianBlur blur = new GaussianBlur(10);
-    
+    /** 
+     * Confirms entered initials.
+     */
     @FXML
-    void showResults(ActionEvent event) {
+    void enterInitials() {
+        List<String> currentData = new ArrayList<>();
+
+        Path filePath = Paths.get(System.getProperty("user.dir"), "Leaderboards\\jumble.txt");
+
+        try {
+            List<String> allLines = Files.readAllLines(filePath);
+
+            for (String line : allLines) {
+                if (line == null) continue;
+
+                String[] parts = line.split(":");
+
+                if (parts.length != 2) continue;
+                if (parts[0].length() != 3 || parts[0].matches(".*\\d.*")) continue;
+                if (!parts[1].matches("[0-9]+")) continue;
+
+                currentData.add(line);
+            }
+
+            currentData.add(initialsField.getText() + ":" + (puzzlesSolved * (20 + DIFFICULTY * 10)));
+
+            try (BufferedWriter writer = Files.newBufferedWriter(filePath)) {
+                for (String word : currentData) {
+                    writer.write(word);
+                    writer.newLine();
+                }
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        ((Button)winDialog.lookupButton(ButtonType.PREVIOUS)).setDisable(true);
+        initialsPane.setVisible(false);
+        winDialog.setVisible(true);
+    }
+
+    /** 
+     * Schedules dialog box to show after two seconds.
+     * 
+     * @param title title of dialog box
+     * @param content content of dialog box
+     */
+    void scheduleDialog(String title, String content) {
+        paneTitle.setText(title);
+        paneContent.setText(content);
+
+        scheduler.schedule(() -> {
+            winDialog.setVisible(true);
+            gamePane.setEffect(blur);
+            cluePane.setEffect(blur);
+            background.setEffect(blur);
+            helpButton.setVisible(false);
+            help.setVisible(false);
+        }, 2, TimeUnit.SECONDS);
+    }
+
+    /** 
+     * Shows results of finished game.
+     */
+    @FXML
+    void showResults() {
         viewResults.setVisible(false);
         winDialog.setVisible(true);
         gamePane.setEffect(blur);
         cluePane.setEffect(blur);
+        background.setEffect(blur);
     }
 
+    /** 
+     * Tilts jumble game at a given angle.
+     * 
+     * @param xAngle angle to tilt on x axis
+     * @param yAngle angle to tilt on y axis
+     */
+    private void animate(double xAngle, double yAngle) {
+        // Stop any previous animation
+        if (rotationAnimation != null)
+            rotationAnimation.stop();
+
+        rotationAnimation = new Timeline(
+            new KeyFrame(
+                Duration.millis(150),
+                new KeyValue(rotateX.angleProperty(), xAngle, Interpolator.EASE_BOTH),
+                new KeyValue(rotateY.angleProperty(), yAngle, Interpolator.EASE_BOTH)
+            )
+        );
+
+        rotationAnimation.play();
+    }
+
+    private GaussianBlur blur = new GaussianBlur(10);
     private Boolean initializing = false, won = false;
-    private int selected, DIFFICULTY, WORD_LENGTH, columnCount, rowCount;
-    String[] wordList = null;
-    String correctAnswer;
+    private int selected, DIFFICULTY, WORD_LENGTH, columnCount, rowCount, timeLeft, puzzlesSolved, currentScore;
+    private String[] wordList = null;
+    private String correctAnswer;
+    private Rotate rotateX, rotateY;
+    private Timeline timeline, rotationAnimation;
 
-    GridPane currentClue;
-    VBox currentJumble;
-    Rotate rotateX, rotateY;
+    /** 
+     * Formats seconds to mm:ss.
+     * 
+     * @param seconds time in seconds to format
+     * @return formatted time
+     */
+    private String formatTime(int seconds) {
+        return String.format("%02d:%02d", seconds / 60, seconds % 60);
+    }
 
-    private Timeline rotationAnimation;
+    private void startTimer() {
+        if (timeline != null && timeLeft > 0) return;
+        score.setText("Score: 0");
+        puzzlesSolved = 0;
+        currentScore = 0;
+        timeLeft = (DIFFICULTY + 1) * 90;
+        timer.setText("Time remaining: " + formatTime(timeLeft));
+
+        timeline = new Timeline(
+            new KeyFrame(Duration.seconds(1), event -> {
+                timeLeft--;
+
+                timer.setText("Time remaining: " + formatTime(timeLeft));
+
+                if (timeLeft <= 0) {
+                    timeline.stop();
+
+                    for (int i = 0; i < WORD_LENGTH * (WORD_LENGTH + 1); i++)
+                        getBox(i).getStyleClass().add("failed");
+
+                    animate(0, 0);
+                    new MediaPlayer(finishSFX).play();
+                    scheduleDialog("Time's Up!", "You solved " + puzzlesSolved + " " + (puzzlesSolved == 1 ? "jumble." : "jumbles.") + "\nYou scored " + (puzzlesSolved * (20 + DIFFICULTY * 10)) + " points.");
+                }
+            })
+        );
+
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
+    }
     
+    /** 
+     * Sets difficulty of jumble game.
+     * 
+     * @param difficulty easy: 0, medium: 1, hard: 2
+     */
     public void setDifficulty(int difficulty) {
         DIFFICULTY = difficulty;
         WORD_LENGTH = difficulty + 3;
@@ -137,11 +300,13 @@ public class JumbleController {
         currentJumble.getTransforms().addAll(rotateX, rotateY);
     }
     
+    /** 
+     * Changes selected grid square.
+     * 
+     * @param index index of grid square
+     */
     public void setSelected(int index) {
         selected = index;
-
-        if (rotationAnimation != null)
-            rotationAnimation.stop();
 
         if (index / WORD_LENGTH <= WORD_LENGTH - 1) {
             double maxTilt = 5;
@@ -152,44 +317,58 @@ public class JumbleController {
             double targetX = maxTilt * columnPercent;
             double targetY = maxTilt * rowPercent;
 
-            // Stop any previous animation
-
-            rotationAnimation = new Timeline(
-                new KeyFrame(
-                    Duration.millis(150),
-                    new KeyValue(rotateX.angleProperty(), targetX, Interpolator.EASE_BOTH),
-                    new KeyValue(rotateY.angleProperty(), targetY, Interpolator.EASE_BOTH)
-                )
-            );
-        } else {
-            rotationAnimation = new Timeline(
-                new KeyFrame(
-                    Duration.millis(150),
-                    new KeyValue(rotateX.angleProperty(), 0, Interpolator.EASE_BOTH),
-                    new KeyValue(rotateY.angleProperty(), 0, Interpolator.EASE_BOTH)
-                )
-            );
-        }
-
-        rotationAnimation.play();
+            animate(targetX, targetY);
+        } else
+            animate(0, 0);
+        
     }
 
-    @FXML
-    public void initialize() {
-        Button nextButton = (Button) winDialog.lookupButton(ButtonType.NEXT),
-        cancelButton = (Button)winDialog.lookupButton(ButtonType.CLOSE);
+    void initialize() {
+        Theme.setTheme(Theme.currentTheme, background);
+        Button nextButton = (Button)winDialog.lookupButton(ButtonType.NEXT),
+        cancelButton = (Button)winDialog.lookupButton(ButtonType.FINISH),
+        initialsButton = (Button)winDialog.lookupButton(ButtonType.PREVIOUS);
         
-        nextButton.setText("Next Round");
-        nextButton.setOnAction(event -> initializeJumble());
+        nextButton.setText("Retry");
+        nextButton.setOnAction(event -> {
+            initializeJumble();
+            initialsButton.setDisable(false);
+        });
         cancelButton.setText("View Game");
         cancelButton.setOnAction(event -> {
             winDialog.setVisible(false);
             viewResults.setVisible(true);
             gamePane.setEffect(null);
             cluePane.setEffect(null);
+            background.setEffect(null);
+        });
+        initialsButton.setText("Save Score");
+        initialsButton.setOnAction(event -> {
+            winDialog.setVisible(false);
+            initialsPane.setVisible(true);
+        });
+
+        initialsField.setTextFormatter(new TextFormatter<String>(change -> {
+            if (change.getControlNewText().toUpperCase().matches("[A-Z]{0,3}")) {
+                change.setText(change.getText().toUpperCase());
+
+                return change;
+            }
+
+            return null;
+        }));
+
+        initialsField.textProperty().addListener((observable, oldValue, newValue) -> {
+            enterInitials.setDisable(!newValue.matches("[A-Z]{3}"));
         });
     }
 
+    /** 
+     * Finds grid square at specified index.
+     * 
+     * @param index index of grid square
+     * @return grid square at index
+     */
     private Label getBox(int index) {
         if (index / WORD_LENGTH <= WORD_LENGTH - 1) {
             GridPane grid = (GridPane)(Node)currentJumble.getChildren().get((index / WORD_LENGTH) * 2 + 1);
@@ -199,6 +378,11 @@ public class JumbleController {
             return (Label)(Node)currentClue.getChildren().get((index % WORD_LENGTH) * 2);
     }
 
+    /** 
+     * Finds all circled letters.
+     * 
+     * @return word formed from circled letters
+     */
     private String getCircled() {
         String circledLetters = "";
 
@@ -214,6 +398,11 @@ public class JumbleController {
         return circledLetters.toLowerCase();
     }
 
+    /** 
+     * Checks if entire jumble is filled.
+     * 
+     * @return whether entire jumble is filled or not
+     */
     private Boolean allFilled() {
         Boolean filled = true;
 
@@ -272,40 +461,35 @@ public class JumbleController {
         if (!typedClue.equals(correctAnswer)) return;
 
         won = true;
+        timeline.stop();
+        puzzlesSolved += 1;
+        currentScore += 20 + DIFFICULTY * 10;
+        score.setText("Score: " + Integer.toString(currentScore));
 
-        for (int i = 0; i < WORD_LENGTH * (WORD_LENGTH + 1); i++) {
-            Label box = getBox(i);
-            box.getStyleClass().add("correct");
-        }
+        for (int i = 0; i < WORD_LENGTH * (WORD_LENGTH + 1); i++)
+            getBox(i).getStyleClass().add("correct");
         
-        if (rotationAnimation != null)
-            rotationAnimation.stop();
+        // Play the sound
+        new MediaPlayer(correctSFX).play();
 
-        rotationAnimation = new Timeline(
-            new KeyFrame(
-                Duration.millis(150),
-                new KeyValue(rotateX.angleProperty(), 0, Interpolator.EASE_BOTH),
-                new KeyValue(rotateY.angleProperty(), 0, Interpolator.EASE_BOTH)
-            )
-        );
+        animate(0, 0);
 
-        rotationAnimation.play();
-
-        scheduler.schedule(() -> {
-            winDialog.setVisible(true);
-            gamePane.setEffect(blur);
-            cluePane.setEffect(blur);
-            helpButton.setVisible(false);
-            help.setVisible(false);
-        }, 2, TimeUnit.SECONDS);
+        scheduler.schedule(() -> Platform.runLater(() -> {
+            initializeJumble();
+            timeline.play();
+        }), 2, TimeUnit.SECONDS);
     }
 
+    /** 
+     * Clears game of Jumble and starts a new round.
+     */
     public void initializeJumble() {
         initializing = true;
         winDialog.setVisible(false);
         helpButton.setVisible(true);
         gamePane.setEffect(null);
         cluePane.setEffect(null);
+        background.setEffect(null);
 
         columnCount = WORD_LENGTH;
         rowCount = WORD_LENGTH;
@@ -316,6 +500,9 @@ public class JumbleController {
         for (int i = 0; i < WORD_LENGTH * (WORD_LENGTH + 1); i++) {
             getBox(i).getStyleClass().remove("selected");
             getBox(i).getStyleClass().remove("correct");
+            getBox(i).getStyleClass().remove("failed");
+            getBox(i).getStyleClass().remove("invalid");
+            getBox(i).getStyleClass().remove("not-one-off");
             getBox(i).setText("");
             
             if (i / WORD_LENGTH > WORD_LENGTH - 1) continue;
@@ -372,13 +559,20 @@ public class JumbleController {
             circle.setVisible(true);
         }
 
+        startTimer();
+
         initializing = false;
         won = false;
-        System.out.println(parts[1]);
+        //System.out.println(parts[1]);
     }
 
+    /** 
+     * Handles key presses.
+     * 
+     * @param key the key pressed
+     */
     public void insertLetter(String key) {
-        if (initializing || won || help.isVisible()) return;
+        if (initializing || won || timeLeft <= 0) return;
 
         if (key.equals("BACK_SPACE")) { // backspace pressed
             GridPane grid = (GridPane)(Parent)getBox(selected).getParent();

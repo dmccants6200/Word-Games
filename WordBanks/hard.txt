@@ -616,7 +616,6 @@ fetch
 fever
 fewer
 fiber
-fibre
 field
 fiery
 fifth

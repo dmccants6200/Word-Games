@@ -16,7 +16,7 @@
             "request": "launch",
             "mainClass": "com.wordgames/com.wordgames.App",
             "projectName": "wordgames",
-            "vmArgs": "--enable-native-access=javafx.graphics"
+            "vmArgs": "--enable-native-access=javafx.graphics --enable-native-access=javafx.media"
         }
     ]
 }

@@ -1,6 +1,6 @@
 {
-    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.configuration.updateBuildConfiguration": "automatic",
     "css.lint.vendorPrefix": "ignore",
     "maven.view": "flat",
-    //"java.project.sourcePaths": ["src/main/java"]
+    "java.project.sourcePaths": ["src/main/java"]
 }
