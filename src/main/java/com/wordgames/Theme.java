@@ -23,6 +23,7 @@ public class Theme {
      */
     public static String currentTheme = "Default";
     private static MediaPlayer player;
+    public static boolean muted = false;
 
     /** 
      * Starts playing specified audio.
@@ -40,6 +41,7 @@ public class Theme {
         player = new MediaPlayer(media);
         player.setCycleCount(MediaPlayer.INDEFINITE);
         player.play();
+        muted = false;
     }
     
     /** 
@@ -70,5 +72,10 @@ public class Theme {
             new BackgroundSize(100, 100, false, false, false, true));
 
         background.setBackground(new Background(backgroundImage));
+    }
+
+    public static void toggleMute() {
+        muted = !muted;
+        player.setMute(muted);
     }
 }

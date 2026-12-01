@@ -8,11 +8,13 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
@@ -21,13 +23,15 @@
 <?import javafx.scene.text.Font?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="@stylesheet.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.wordgames.JumbleController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="@stylesheet.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.wordgames.JumbleController">
    <children>
+      <Pane fx:id="background" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
       <Pane fx:id="background" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
       <BorderPane stylesheets="@stylesheet.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <center>
-            <StackPane fx:id="gamePane" pickOnBounds="false" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <StackPane fx:id="gamePane" pickOnBounds="false" BorderPane.alignment="CENTER">
                <children>
-                  <VBox fx:id="easyJumble" alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="200.0" prefWidth="156.0" spacing="3.0">
+                  <VBox fx:id="easyJumble" alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="156.0" spacing="3.0">
                      <children>
                         <Label alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="50.0" prefWidth="156.0" styleClass="jumble-label" stylesheets="@stylesheet.css" VBox.vgrow="NEVER">
                            <font>
@@ -148,7 +152,7 @@
                         </GridPane>
                      </children>
                   </VBox>
-                  <VBox fx:id="mediumJumble" alignment="CENTER" layoutX="572.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="200.0" prefWidth="209.0" spacing="3.0" visible="false">
+                  <VBox fx:id="mediumJumble" alignment="CENTER" layoutX="572.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="209.0" spacing="3.0" visible="false">
                      <children>
                         <Label alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="50.0" prefWidth="209.0" styleClass="jumble-label" stylesheets="@stylesheet.css" VBox.vgrow="NEVER">
                            <font>
@@ -336,7 +340,7 @@
                         </GridPane>
                      </children>
                   </VBox>
-                  <VBox fx:id="hardJumble" alignment="CENTER" layoutX="546.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="200.0" prefWidth="262.0" spacing="3.0" visible="false">
+                  <VBox fx:id="hardJumble" alignment="CENTER" layoutX="546.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="262.0" spacing="3.0" visible="false">
                      <children>
                         <Label alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="50.0" prefWidth="262.0" styleClass="jumble-label" stylesheets="@stylesheet.css" VBox.vgrow="NEVER">
                            <font>
@@ -644,6 +648,14 @@
                         <Label fx:id="timer" styleClass="timer" stylesheets="@stylesheet.css" text="Time remaining: 00:00" />
                      </children>
                   </HBox>
+                  <HBox alignment="CENTER" layoutX="10.0" layoutY="10.0" pickOnBounds="false" prefHeight="35.0" prefWidth="200.0" spacing="5.0">
+                     <padding>
+                        <Insets bottom="5.0" right="5.0" top="5.0" />
+                     </padding>
+                     <children>
+                        <Label fx:id="timer" styleClass="timer" stylesheets="@stylesheet.css" text="Time remaining: 00:00" />
+                     </children>
+                  </HBox>
                </children>
             </StackPane>
          </top>
@@ -797,17 +809,78 @@
                         </StackPane>
                      </center>
                   </BorderPane>
-                  <Label fx:id="score" styleClass="timer" stylesheets="@stylesheet.css" text="Score: 0" StackPane.alignment="BOTTOM_LEFT">
-                     <StackPane.margin>
-                        <Insets bottom="5.0" left="5.0" />
-                     </StackPane.margin>
-                  </Label>
+                  <HBox alignment="CENTER_RIGHT" maxHeight="-Infinity" minHeight="-Infinity" pickOnBounds="false" prefHeight="53.0" prefWidth="200.0" spacing="5.0" StackPane.alignment="BOTTOM_CENTER">
+                     <children>
+                        <Button fx:id="muteButton" focusTraversable="false" mnemonicParsing="false" onAction="#muteMusic" stylesheets="@stylesheet.css" text="Mute Music" />
+                     </children>
+                     <padding>
+                        <Insets bottom="5.0" right="5.0" top="5.0" />
+                     </padding>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" minHeight="-Infinity" pickOnBounds="false" prefHeight="53.0" prefWidth="200.0" spacing="5.0" StackPane.alignment="BOTTOM_CENTER">
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding>
+                     <children>
+                        <Label fx:id="score" styleClass="timer" stylesheets="@stylesheet.css" text="Score: 0" />
+                     </children>
+                  </HBox>
                </children>
             </StackPane>
          </bottom>
       </BorderPane>
       <BorderPane layoutX="10.0" layoutY="10.0" pickOnBounds="false" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <center>
+            <StackPane pickOnBounds="false" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+               <children>
+                  <BorderPane fx:id="initialsPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" pickOnBounds="false" prefHeight="85.0" prefWidth="175.0" styleClass="initial-pane" visible="false">
+                     <center>
+                        <TextField fx:id="initialsField" alignment="CENTER" BorderPane.alignment="CENTER">
+                           <BorderPane.margin>
+                              <Insets bottom="5.0" left="5.0" right="5.0" />
+                           </BorderPane.margin>
+                        </TextField>
+                     </center>
+                     <right>
+                        <Button fx:id="enterInitials" disable="true" mnemonicParsing="false" onAction="#enterInitials" text="Enter" BorderPane.alignment="CENTER">
+                           <BorderPane.margin>
+                              <Insets bottom="5.0" right="5.0" />
+                           </BorderPane.margin>
+                        </Button>
+                     </right>
+                     <top>
+                        <Label styleClass="initial-label" text="Enter Initials" BorderPane.alignment="CENTER">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                     </top>
+                  </BorderPane>
+                  <DialogPane fx:id="winDialog" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" pickOnBounds="false" prefHeight="190.0" prefWidth="320.0" stylesheets="@stylesheet.css" visible="false">
+                     <content>
+                        <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                           <children>
+                              <Label fx:id="paneContent" alignment="CENTER" styleClass="dialog-header" stylesheets="@stylesheet.css" text="Press &quot;Next Round&quot; to start another round." textAlignment="CENTER" wrapText="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <font>
+                                    <Font name="Arial Black" size="20.0" />
+                                 </font>
+                              </Label>
+                              <Separator layoutX="48.0" prefWidth="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
+                              <Separator layoutX="48.0" layoutY="96.0" prefWidth="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
+                           </children>
+                        </AnchorPane>
+                     </content>
+                     <header>
+                        <Label fx:id="paneTitle" alignment="CENTER" styleClass="dialog-header" stylesheets="@stylesheet.css" text="You Win!" />
+                     </header>
+                     <buttonTypes>
+                        <ButtonType fx:constant="NEXT" />
+                        <ButtonType fx:constant="FINISH" />
+                        <ButtonType fx:constant="PREVIOUS" />
+                     </buttonTypes>
+                  </DialogPane>
+               </children>
+            </StackPane>
             <StackPane pickOnBounds="false" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                <children>
                   <BorderPane fx:id="initialsPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" pickOnBounds="false" prefHeight="85.0" prefWidth="175.0" styleClass="initial-pane" visible="false">

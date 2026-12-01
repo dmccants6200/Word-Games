@@ -84,7 +84,7 @@ public class JumbleController {
     private TextField initialsField;
 
     @FXML
-    private Button helpButton, viewResults, enterInitials;
+    private Button helpButton, viewResults, enterInitials, muteButton;
 
     /** 
      * Returns to main menu.
@@ -159,6 +159,15 @@ public class JumbleController {
         ((Button)winDialog.lookupButton(ButtonType.PREVIOUS)).setDisable(true);
         initialsPane.setVisible(false);
         winDialog.setVisible(true);
+    }
+
+    /**
+     * Mutes or unmutes the music.
+    */
+    @FXML
+    void muteMusic() {
+        muteButton.setText((Theme.muted ? "Mute" : "Unmute") + " music");
+        Theme.toggleMute();
     }
 
     /** 
@@ -305,7 +314,7 @@ public class JumbleController {
      * 
      * @param index index of grid square
      */
-    public void setSelected(int index) {
+    private void setSelected(int index) {
         selected = index;
 
         if (index / WORD_LENGTH <= WORD_LENGTH - 1) {
@@ -325,6 +334,7 @@ public class JumbleController {
 
     void initialize() {
         Theme.setTheme(Theme.currentTheme, background);
+        muteButton.setText((Theme.muted ? "Unmute" : "Mute") + " music");
         Button nextButton = (Button)winDialog.lookupButton(ButtonType.NEXT),
         cancelButton = (Button)winDialog.lookupButton(ButtonType.FINISH),
         initialsButton = (Button)winDialog.lookupButton(ButtonType.PREVIOUS);

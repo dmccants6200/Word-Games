@@ -62,7 +62,7 @@ public class WordLadderController {
     private DialogPane winDialog;
 
     @FXML
-    private Button helpButton, viewResults, enterInitials;
+    private Button helpButton, viewResults, enterInitials, muteButton;
 
     @FXML
     private ScrollPane help;
@@ -154,6 +154,15 @@ public class WordLadderController {
         winDialog.setVisible(true);
     }
 
+    /**
+     * Mutes or unmutes the music.
+    */
+    @FXML
+    void muteMusic() {
+        muteButton.setText((Theme.muted ? "Mute" : "Unmute") + " music");
+        Theme.toggleMute();
+    }
+
     private GaussianBlur blur = new GaussianBlur(10);
     private int selected, columnCount, rowCount, timeLeft, puzzlesSolved, currentScore, DIFFICULTY;
     private Boolean won = false, initializing = false;
@@ -193,6 +202,7 @@ public class WordLadderController {
 
     void initialize() {
         Theme.setTheme(Theme.currentTheme, background);
+        muteButton.setText((Theme.muted ? "Unmute" : "Mute") + " music");
         Button nextButton = (Button)winDialog.lookupButton(ButtonType.NEXT),
         cancelButton = (Button)winDialog.lookupButton(ButtonType.FINISH),
         initialsButton = (Button)winDialog.lookupButton(ButtonType.PREVIOUS);

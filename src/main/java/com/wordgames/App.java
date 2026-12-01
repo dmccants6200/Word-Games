@@ -20,7 +20,7 @@ public class App extends Application {
     /** 
      * Initializes the main game window.
      * 
-     * @param primaryStage the Stage the game will start on.
+     * @param primaryStage the Stage the game will start on
      * @throws IOException handles errors.
      */
     @Override
@@ -30,9 +30,6 @@ public class App extends Application {
         
         FXMLLoader mainUI = new FXMLLoader(App.class.getResource("UI.fxml"));
         Scene scene = new Scene(mainUI.load(), 1280, 720);
-
-        //MainSceneController mainSceneController = mainUI.getController();
-        //mainSceneController.initialize();
         
         primaryStage.setOnCloseRequest(new EventHandler<WindowEvent>() {
             @Override
@@ -56,7 +53,7 @@ public class App extends Application {
         });
 
         primaryStage.setFullScreenExitHint("Press F11 to enter and exit fullscreen");
-        primaryStage.setFullScreen(true);
+        //primaryStage.setFullScreen(true);
         primaryStage.setTitle("Word Games");
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -65,7 +62,7 @@ public class App extends Application {
     /** 
      * Runs the game.
      * 
-     * @param args provided launch arguments.
+     * @param args provided launch arguments
      */
     public static void main(String[] args) {
         launch();
