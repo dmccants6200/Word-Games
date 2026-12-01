@@ -159,7 +159,7 @@ public class WordLadderController {
     */
     @FXML
     void muteMusic() {
-        muteButton.setText((Theme.muted ? "Mute" : "Unmute") + " music");
+        muteButton.setText((Theme.muted ? "Mute" : "Unmute") + " Music");
         Theme.toggleMute();
     }
 

@@ -53,7 +53,7 @@ public class App extends Application {
         });
 
         primaryStage.setFullScreenExitHint("Press F11 to enter and exit fullscreen");
-        //primaryStage.setFullScreen(true);
+        primaryStage.setFullScreen(true);
         primaryStage.setTitle("Word Games");
         primaryStage.setScene(scene);
         primaryStage.show();

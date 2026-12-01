@@ -184,7 +184,7 @@
                         <Insets bottom="5.0" right="5.0" top="5.0" />
                      </padding>
                   </HBox>
-                  <HBox alignment="CENTER_LEFT" pickOnBounds="false" prefHeight="35.0" prefWidth="200.0" spacing="5.0">
+                  <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" pickOnBounds="false" prefHeight="35.0" prefWidth="200.0" spacing="5.0">
                      <children>
                         <Label fx:id="score" styleClass="timer" stylesheets="@stylesheet.css" text="Score: 0" />
                      </children>
