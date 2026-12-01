@@ -355,7 +355,6 @@ sop
 sow
 soy
 sub
-sud
 sue
 sum
 sun

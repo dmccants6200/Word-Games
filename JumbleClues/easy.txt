@@ -355,7 +355,6 @@ The chef used a wooden spoon to ___ the soup before serving it.:sop
 The farmer plans to ___ seeds in the field tomorrow.:sow
 She added a splash of ___ sauce to her rice bowl.:soy
 The submarine traveled beneath the ocean as a military ___ .:sub
-The plumber repaired the broken pipe beneath the kitchen ___ .:sud
 They threatened to ___ if they did not get their money.:sue
 The children worked together to find the ___ of the numbers.:sum
 We watched the bright ___ disappear behind the mountains.:sun
@@ -369,7 +368,7 @@ The family hired an accountant to prepare their annual ___ return.:tax
 I poured a hot cup of ___ before sitting down to read.:tea
 The children counted to ___ before hiding in the game.:ten
 ___ dog chased the ball across the grassy field.:the
-He made sure to wear his nicest ___ for the wedding..:tie
+He made sure to wear his nicest ___ for the wedding.:tie
 The chef placed the vegetables in a metal ___ .:tin
 He gave his little brother a helpful ___ about the puzzle.:tip
 The dancer balanced gracefully on the tip of her ___ .:toe

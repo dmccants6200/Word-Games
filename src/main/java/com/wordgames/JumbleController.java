@@ -317,6 +317,7 @@ public class JumbleController {
     private void setSelected(int index) {
         selected = index;
 
+        if (won && !initializing) return;
         if (index / WORD_LENGTH <= WORD_LENGTH - 1) {
             double maxTilt = 5;
 

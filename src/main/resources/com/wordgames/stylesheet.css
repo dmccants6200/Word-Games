@@ -59,6 +59,7 @@
     -fx-font-size: 1.3em;
     -fx-text-fill: #ffffff;
     -fx-font-family: "Tahoma";
+    -fx-focus-traversable: false;
 }
 
 .button:hover, .dialog-pane .button-bar .button:hover {

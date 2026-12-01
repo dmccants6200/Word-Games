@@ -18,6 +18,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
@@ -51,7 +52,7 @@
          <bottom>
             <Button fx:id="titleScreenButton" mnemonicParsing="false" onAction="#openTitleScreen" stylesheets="@stylesheet.css" text="Return to Title Screen" BorderPane.alignment="BOTTOM_LEFT">
                <BorderPane.margin>
-                  <Insets bottom="10.0" left="10.0" />
+                  <Insets bottom="5.0" left="5.0" />
                </BorderPane.margin>
                <cursor>
                   <Cursor fx:constant="HAND" />
@@ -268,27 +269,17 @@
             </HBox>
          </center>
          <bottom>
-            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER">
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="5.0" BorderPane.alignment="CENTER">
                <children>
                   <Button fx:id="difficultyButton" focusTraversable="false" mnemonicParsing="false" onAction="#openDifficultySelect" stylesheets="@stylesheet.css" text="Select Difficulty" />
                </children>
                <padding>
-                  <Insets bottom="10.0" left="10.0" top="10.0" />
+                  <Insets bottom="5.0" left="5.0" top="5.0" />
                </padding>
             </HBox>
          </bottom>
       </BorderPane>
       <BorderPane fx:id="themesPane" prefHeight="200.0" prefWidth="200.0" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-         <bottom>
-            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER">
-               <children>
-                  <Button fx:id="exitThemes" focusTraversable="false" mnemonicParsing="false" onAction="#openTitleScreen" stylesheets="@stylesheet.css" text="Exit" />
-               </children>
-               <padding>
-                  <Insets bottom="10.0" left="10.0" top="10.0" />
-               </padding>
-            </HBox>
-         </bottom>
          <center>
             <ScrollPane fitToHeight="true" fitToWidth="true" focusTraversable="false" hbarPolicy="NEVER" hmax="0.0" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="200.0" BorderPane.alignment="CENTER">
                <content>
@@ -315,6 +306,28 @@
                </font>
             </Label>
          </top>
+         <bottom>
+            <StackPane maxHeight="-Infinity" minHeight="-Infinity" pickOnBounds="false" prefHeight="53.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+               <children>
+                  <HBox alignment="CENTER_LEFT" pickOnBounds="false" prefHeight="35.0" prefWidth="200.0" spacing="5.0">
+                     <children>
+                        <Button fx:id="exitThemes" focusTraversable="false" mnemonicParsing="false" onAction="#openTitleScreen" stylesheets="@stylesheet.css" text="Exit" />
+                     </children>
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding>
+                  </HBox>
+                  <HBox alignment="CENTER_RIGHT" layoutX="10.0" layoutY="10.0" pickOnBounds="false" prefHeight="35.0" prefWidth="200.0" spacing="5.0">
+                     <children>
+                        <Button fx:id="muteButton" focusTraversable="false" mnemonicParsing="false" onAction="#muteMusic" stylesheets="@stylesheet.css" text="Mute Music" />
+                     </children>
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </StackPane>
+         </bottom>
       </BorderPane>
       <BorderPane fx:id="leaderboardPane" prefHeight="200.0" prefWidth="200.0" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
@@ -325,12 +338,12 @@
             </Label>
          </top>
          <bottom>
-            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER">
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="5.0" BorderPane.alignment="CENTER">
                <children>
                   <Button fx:id="exitLeaderboard" focusTraversable="false" mnemonicParsing="false" onAction="#openTitleScreen" stylesheets="@stylesheet.css" text="Exit" />
                </children>
                <padding>
-                  <Insets bottom="10.0" left="10.0" top="10.0" />
+                  <Insets bottom="5.0" left="5.0" top="5.0" />
                </padding>
             </HBox>
          </bottom>
@@ -386,12 +399,12 @@
             <Label alignment="CENTER" focusTraversable="false" styleClass="credits" text="Programming and UI Design: Dillon McCants&#10;Music and SFX: Daylin Jackson, Dillon McCants&#10;Testers: Luke Hayden, Zamiyah Hill&#10;Pictures: pexels.com" textAlignment="CENTER" wrapText="true" BorderPane.alignment="CENTER" />
          </center>
          <bottom>
-            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER">
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="200.0" spacing="5.0" BorderPane.alignment="CENTER">
                <children>
                   <Button fx:id="exitCredits" focusTraversable="false" mnemonicParsing="false" onAction="#openTitleScreen" stylesheets="@stylesheet.css" text="Exit" />
                </children>
                <padding>
-                  <Insets bottom="10.0" left="10.0" top="10.0" />
+                  <Insets bottom="5.0" left="5.0" top="5.0" />
                </padding>
             </HBox>
          </bottom>

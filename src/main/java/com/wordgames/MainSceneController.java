@@ -39,7 +39,7 @@ public class MainSceneController {
     private Pane background;
 
     @FXML
-    private Button continueButton;
+    private Button continueButton, muteButton;
 
     @FXML
     private BorderPane difficultyMenu, titleScreen, gameSelectMenu, themesPane, leaderboardPane, creditsPane;
@@ -127,6 +127,15 @@ public class MainSceneController {
         creditsPane.setVisible(true);
     }
 
+    /**
+     * Mutes or unmutes the music.
+    */
+    @FXML
+    void muteMusic() {
+        muteButton.setText((Theme.muted ? "Mute" : "Unmute") + " Music");
+        Theme.toggleMute();
+    }
+
     /** 
      * Changes text of continue button based on selected difficulty.
      */
@@ -140,9 +149,13 @@ public class MainSceneController {
      */
     public void initialize() {
         Theme.setTheme(Theme.currentTheme, background);
+        muteButton.setText((Theme.muted ? "Unmute" : "Mute") + " music");
 
         for (Node button : themes.getChildren())
-            ((Button)button).setOnAction(event -> Theme.setTheme(((Button)button).getText(), background));
+            ((Button)button).setOnAction(event -> {
+                Theme.setTheme(((Button)button).getText(), background);
+                muteButton.setText("Mute Music");
+            });
 
         wordLadderTable.getColumns().forEach(column -> column.setReorderable(false));
         jumbleTable.getColumns().forEach(column -> column.setReorderable(false));
