@@ -30,13 +30,13 @@
          <center>
             <VBox alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="250.0" spacing="10.0" BorderPane.alignment="CENTER">
                <children>
-                  <RadioButton fx:id="easyButton" mnemonicParsing="false" onAction="#setDifficulty" selected="true" stylesheets="@stylesheet.css" text="Easy">
+                  <RadioButton fx:id="easyButton" focusTraversable="false" mnemonicParsing="false" onAction="#setDifficulty" selected="true" stylesheets="@stylesheet.css" text="Easy">
                      <toggleGroup>
                         <ToggleGroup fx:id="difficulty" />
                      </toggleGroup>
                   </RadioButton>
-                  <RadioButton fx:id="mediumButton" mnemonicParsing="false" onAction="#setDifficulty" stylesheets="@stylesheet.css" text="Medium" toggleGroup="$difficulty" />
-                  <RadioButton fx:id="hardButton" mnemonicParsing="false" onAction="#setDifficulty" stylesheets="@stylesheet.css" text="Hard" toggleGroup="$difficulty" />
+                  <RadioButton fx:id="mediumButton" focusTraversable="false" mnemonicParsing="false" onAction="#setDifficulty" stylesheets="@stylesheet.css" text="Medium" toggleGroup="$difficulty" />
+                  <RadioButton fx:id="hardButton" focusTraversable="false" mnemonicParsing="false" onAction="#setDifficulty" stylesheets="@stylesheet.css" text="Hard" toggleGroup="$difficulty" />
                   <Separator prefWidth="256.0" style="-fx-background-color: #d86e3a;">
                      <effect>
                         <Blend mode="OVERLAY" />
@@ -84,6 +84,7 @@
                   </Button>
                   <Button fx:id="themeSelect" focusTraversable="false" mnemonicParsing="false" onAction="#openThemeSelect" stylesheets="@stylesheet.css" text="Select Theme" />
                   <Button fx:id="creditsButton" focusTraversable="false" layoutX="582.0" layoutY="461.0" mnemonicParsing="false" onAction="#openCredits" stylesheets="@stylesheet.css" text="Credits" />
+                  <Button fx:id="quitButton" focusTraversable="false" layoutX="607.0" layoutY="487.0" mnemonicParsing="false" onAction="#quitGame" stylesheets="@stylesheet.css" text="Quit Game" />
                </children>
             </VBox>
          </center>

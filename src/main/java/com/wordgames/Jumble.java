@@ -26,6 +26,7 @@ public class Jumble {
 
         List<String> lines = new ArrayList<>();
 
+        // Read the file and filter lines based on difficulty
         try (BufferedReader br = Files.newBufferedReader(filePath)) {
             List<String> allLines = br.readAllLines();
 
@@ -70,12 +71,14 @@ public class Jumble {
     public static String scramble(String word) {
         List<Character> letters = new ArrayList<>();
 
+        // Add each character of the word to the list
         for (char c : word.toCharArray())
             letters.add(c);
         
         Collections.shuffle(letters);
         StringBuilder scrambledWord = new StringBuilder();
 
+        // Build the scrambled word from the shuffled list
         for (char c : letters)
             scrambledWord.append(c);
         

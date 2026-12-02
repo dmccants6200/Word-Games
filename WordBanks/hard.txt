@@ -900,6 +900,7 @@ inlet
 inner
 input
 inset
+intel
 inter
 intro
 irate
@@ -1814,7 +1815,6 @@ taiga
 taint
 taken
 taker
-talky
 tally
 talon
 tamed
@@ -1822,7 +1822,6 @@ tamer
 tango
 tangy
 tansy
-tapas
 taped
 taper
 tapir

@@ -1,8 +1,8 @@
 package com.wordgames;
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
+//import java.io.File;
+//import java.util.ArrayList;
+//import java.util.List;
 
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
@@ -30,17 +30,19 @@ public class Theme {
      * 
      * @param audioName name of audio
      */
-    public static void play(String audioName) {
+    public static void play(String audioName, boolean forceUnmute) {
         if (player != null) {
-            if (audioName == "Default" || audioName == Theme.currentTheme) return;
+            if (audioName.equals(currentTheme) && (!muted || !forceUnmute)) return;
+
             player.stop();
             player.dispose();
         }
 
-        Media media = new Media(new File(System.getProperty("user.dir") + "\\src\\main\\resources\\com\\wordgames\\music\\" + audioName + ".wav").toURI().toString());
+        Media media = new Media(Theme.class.getResource("/com/wordgames/music/" + audioName + ".wav").toExternalForm());        
         player = new MediaPlayer(media);
         player.setCycleCount(MediaPlayer.INDEFINITE);
         player.play();
+        player.setMute(false);
         muted = false;
     }
     
@@ -50,22 +52,12 @@ public class Theme {
      * @param theme specified theme
      * @param background background Pane to change
      */
-    public static void setTheme(String theme, @SuppressWarnings("exports") Pane background) {
-        play(theme);
+    public static void setTheme(String theme, @SuppressWarnings("exports") Pane background, boolean forceUnmute) {
+        play(theme, forceUnmute);
         currentTheme = theme;
 
-        File imageFolder = new File(System.getProperty("user.dir") + "\\src\\main\\resources\\com\\wordgames\\images\\" + theme);
-        List<File> imageFiles = new ArrayList<>();
-
-        for (File f : imageFolder.listFiles())
-            if (f.isFile() && f.getName().toLowerCase().endsWith(".png") ||
-                    f.getName().toLowerCase().endsWith(".jpg") ||
-                    f.getName().toLowerCase().endsWith(".jpeg")) {
-                imageFiles.add(f);
-            }
-
         BackgroundImage backgroundImage = new BackgroundImage(
-            new Image(imageFiles.get(0).toURI().toString(), 0, 0, true, true),
+            new Image(Theme.class.getResource("/com/wordgames/images/" + theme + "/" + theme + "0.png").toExternalForm(), 0, 0, true, true),
             BackgroundRepeat.NO_REPEAT,
             BackgroundRepeat.NO_REPEAT,
             BackgroundPosition.CENTER,

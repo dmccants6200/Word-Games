@@ -900,6 +900,7 @@ The boat entered a narrow _____ between the two islands.:inlet
 The _____ walls of the house provided extra privacy.:inner
 The teacher asked us to _____ our answers into the computer.:input
 The artist placed a beautiful _____ around the photograph.:inset
+The detectives went to the station to gather _____.:intel
 The company decided to _____ with another business to improve sales.:inter
 The teacher gave us an _____ to the new subject before beginning the lesson.:intro
 The _____ customer complained about the smallest mistake.:irate
@@ -1814,7 +1815,6 @@ The northern forest is part of the vast _____.:taiga
 A single lie could _____ the entire agreement.:taint
 The opportunity had already been _____ by another applicant.:taken
 The clever _____ managed to win the auction.:taker
-My _____ cousin can talk for hours without stopping.:talky
 The cashier used a machine to _____ the daily sales.:tally
 The eagle's sharp _____ helped it catch fish.:talon
 The wild horse was finally _____ enough to ride.:tamed
@@ -1822,7 +1822,6 @@ The animal _____ gently guided the frightened horse.:tamer
 We learned the basic steps of the _____ in dance class.:tango
 The chef prepared a _____ mango salad.:tangy
 A small patch of _____ grew beside the garden fence.:tansy
-We ordered several plates of delicious _____.:tapas
 She _____ the envelope shut before mailing it.:taped
 The candle flame began to _____ as the wax melted.:taper
 The _____ walked slowly through the tropical forest.:tapir

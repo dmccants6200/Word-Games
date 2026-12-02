@@ -605,9 +605,9 @@
                         </GridPane>
                      </children>
                   </VBox>
-                  <ScrollPane fx:id="help" fitToWidth="true" hbarPolicy="NEVER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="200.0" prefWidth="250.0" stylesheets="@stylesheet.css" visible="false" StackPane.alignment="TOP_RIGHT">
+                  <ScrollPane fx:id="help" fitToWidth="true" hbarPolicy="NEVER" hmax="0.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="250.0" prefWidth="250.0" stylesheets="@stylesheet.css" visible="false" StackPane.alignment="TOP_RIGHT">
                      <content>
-                        <Label alignment="TOP_LEFT" styleClass="help-text" text="Use your keyboard to enter letters. Press backspace to remove a letter. When a row is filled, the text color will turn red if the word is not in the word list or yellow if it is not one letter away from an adjacent word." wrapText="true" />
+                        <Label alignment="TOP_LEFT" styleClass="help-text" text="Use your keyboard to enter letters. Press backspace to remove a letter. Use the arrow keys to move the selection. When a row is filled, the text color will turn red if the word is either not in the word list or not an anagram of the scrambled word." wrapText="true" />
                      </content>
                      <StackPane.margin>
                         <Insets right="5.0" />

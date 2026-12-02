@@ -60,6 +60,9 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>com.wordgames.App</mainClass>
+                            <options>
+                                <option>--enable-native-access=ALL-UNNAMED</option>
+                            </options>
                         </configuration>
                     </execution>
                 </executions>

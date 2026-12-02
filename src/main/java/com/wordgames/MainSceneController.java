@@ -7,6 +7,7 @@ import java.nio.file.Paths;
 import java.util.List;
 
 import javafx.beans.property.SimpleStringProperty;
+import javafx.application.Platform;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -127,6 +128,16 @@ public class MainSceneController {
         creditsPane.setVisible(true);
     }
 
+    @FXML
+    void quitGame(ActionEvent event) {
+        try {
+            Platform.exit();
+            System.exit(0);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     /**
      * Mutes or unmutes the music.
     */
@@ -148,12 +159,12 @@ public class MainSceneController {
      * Initializes background and music, leaderboards, and theme buttons.
      */
     public void initialize() {
-        Theme.setTheme(Theme.currentTheme, background);
-        muteButton.setText((Theme.muted ? "Unmute" : "Mute") + " music");
+        Theme.setTheme(Theme.currentTheme, background, false);
+        muteButton.setText((Theme.muted ? "Unmute" : "Mute") + " Music");
 
         for (Node button : themes.getChildren())
             ((Button)button).setOnAction(event -> {
-                Theme.setTheme(((Button)button).getText(), background);
+                Theme.setTheme(((Button)button).getText(), background, true);
                 muteButton.setText("Mute Music");
             });
 

@@ -1,7 +1,7 @@
 package com.wordgames;
 
 import java.io.BufferedWriter;
-import java.io.File;
+//import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -53,8 +53,8 @@ import javafx.scene.media.MediaPlayer;
 public class JumbleController {
     ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
 
-    Media correctSFX = new Media(new File(System.getProperty("user.dir") + "\\src\\main\\resources\\com\\wordgames\\music\\winSFX.wav").toURI().toString());
-    Media finishSFX = new Media(new File(System.getProperty("user.dir") + "\\src\\main\\resources\\com\\wordgames\\music\\Finish.wav").toURI().toString());
+    Media correctSFX = new Media(getClass().getResource("/com/wordgames/music/winSFX.wav").toExternalForm());
+    Media finishSFX = new Media(getClass().getResource("/com/wordgames/music/Finish.wav").toExternalForm());
 
     @FXML
     private Pane background;
@@ -180,6 +180,7 @@ public class JumbleController {
         paneTitle.setText(title);
         paneContent.setText(content);
 
+        // Show DialogPane after 2 seconds 
         scheduler.schedule(() -> {
             winDialog.setVisible(true);
             gamePane.setEffect(blur);
@@ -243,7 +244,7 @@ public class JumbleController {
     }
 
     private void startTimer() {
-        if (timeline != null && timeLeft > 0) return;
+        if (timeline != null && timeLeft > 0) return; // Don't start multiple timers
         score.setText("Score: 0");
         puzzlesSolved = 0;
         currentScore = 0;
@@ -256,14 +257,15 @@ public class JumbleController {
 
                 timer.setText("Time remaining: " + formatTime(timeLeft));
 
-                if (timeLeft <= 0) {
+                if (timeLeft <= 0) { // When timer runs out
                     timeline.stop();
 
+                    // Make grid borders red
                     for (int i = 0; i < WORD_LENGTH * (WORD_LENGTH + 1); i++)
                         getBox(i).getStyleClass().add("failed");
 
                     animate(0, 0);
-                    new MediaPlayer(finishSFX).play();
+                    new MediaPlayer(finishSFX).play(); // Play finish sound effect 
                     scheduleDialog("Time's Up!", "You solved " + puzzlesSolved + " " + (puzzlesSolved == 1 ? "jumble." : "jumbles.") + "\nYou scored " + (puzzlesSolved * (20 + DIFFICULTY * 10)) + " points.");
                 }
             })
@@ -295,6 +297,7 @@ public class JumbleController {
         rotateX = new Rotate(0, currentJumble.getWidth() / 2, currentJumble.getHeight() / 2, 0, Rotate.Y_AXIS);
         rotateY = new Rotate(0, currentJumble.getWidth() / 2, currentJumble.getHeight() / 2, 0, Rotate.X_AXIS);
 
+        // Make sure tilt looks correct when window size changes
         currentJumble.layoutBoundsProperty().addListener((obs, oldBounds, bounds) -> {
             double centerX = bounds.getMinX() + bounds.getWidth() / 2;
             double centerY = bounds.getMinY() + bounds.getHeight() / 2;
@@ -317,7 +320,9 @@ public class JumbleController {
     private void setSelected(int index) {
         selected = index;
 
-        if (won && !initializing) return;
+        if (won && !initializing) return; // Don't tilt if game is in won state
+
+        // Only tilt if main jumble grid is selected
         if (index / WORD_LENGTH <= WORD_LENGTH - 1) {
             double maxTilt = 5;
 
@@ -333,8 +338,9 @@ public class JumbleController {
         
     }
 
+    // Runs when Jumble is started
     void initialize() {
-        Theme.setTheme(Theme.currentTheme, background);
+        Theme.setTheme(Theme.currentTheme, background, false);
         muteButton.setText((Theme.muted ? "Unmute" : "Mute") + " music");
         Button nextButton = (Button)winDialog.lookupButton(ButtonType.NEXT),
         cancelButton = (Button)winDialog.lookupButton(ButtonType.FINISH),
@@ -359,6 +365,7 @@ public class JumbleController {
             initialsPane.setVisible(true);
         });
 
+        // Only allow a max of 3 capital letters to be input into initials field
         initialsField.setTextFormatter(new TextFormatter<String>(change -> {
             if (change.getControlNewText().toUpperCase().matches("[A-Z]{0,3}")) {
                 change.setText(change.getText().toUpperCase());
@@ -369,6 +376,7 @@ public class JumbleController {
             return null;
         }));
 
+        // Disable initials enter button if input is invalid
         initialsField.textProperty().addListener((observable, oldValue, newValue) -> {
             enterInitials.setDisable(!newValue.matches("[A-Z]{3}"));
         });
@@ -513,7 +521,6 @@ public class JumbleController {
             getBox(i).getStyleClass().remove("correct");
             getBox(i).getStyleClass().remove("failed");
             getBox(i).getStyleClass().remove("invalid");
-            getBox(i).getStyleClass().remove("not-one-off");
             getBox(i).setText("");
             
             if (i / WORD_LENGTH > WORD_LENGTH - 1) continue;

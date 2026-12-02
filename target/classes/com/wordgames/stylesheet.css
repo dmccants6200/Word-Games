@@ -85,12 +85,17 @@
     -fx-font-family: "Tahoma";
     -fx-font-weight: bold;
     -fx-font-size: 1.7em;
+    -fx-padding: 5 15 5 5;
+    -fx-background-insets: 0,0 0 5 0, 0 0 6 0, 0 0 7 0;
+    -fx-background-radius: 50;
+    -fx-background-color: 
+        radial-gradient(center 50% 50%, radius 100%, #d86e3a, #c54e2c);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.75), 4,0,0,1 );
+    -fx-focus-traversable: false;
 }
 
-.radio-button .radio:hover {
+.radio-button:hover {
     -fx-background-color: 
-        #9d4024,
-        #d86e3a,
         radial-gradient(center 50% 50%, radius 100%, #ea7f4b, #c54e2c);
 }
 
@@ -258,11 +263,6 @@
     -fx-min-width: 420;
 }
 
-/*.dialog-pane .button-bar .container {
-    -fx-padding: 10 10 10 0;
-    -fx-spacing: 10;
-}*/
-
 .scroll-pane, .initial-pane, .credits {
     -fx-background-color: 
         radial-gradient(center 50% 50%, radius 100%, #d86e3a, #c54e2c);
@@ -279,6 +279,7 @@
 .scroll-bar:vertical {
     -fx-background-color: transparent;
 }
+
 .scroll-bar:vertical .track {
     -fx-background-color: transparent;
     -fx-border-color: transparent;

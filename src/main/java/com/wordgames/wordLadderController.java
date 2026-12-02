@@ -8,7 +8,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.io.BufferedWriter;
-import java.io.File;
+//import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -49,8 +49,8 @@ import javafx.stage.Stage;
 public class WordLadderController {
     ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
 
-    Media correctSFX = new Media(new File(System.getProperty("user.dir") + "\\src\\main\\resources\\com\\wordgames\\music\\winSFX.wav").toURI().toString());
-    Media finishSFX = new Media(new File(System.getProperty("user.dir") + "\\src\\main\\resources\\com\\wordgames\\music\\Finish.wav").toURI().toString());
+    Media correctSFX = new Media(getClass().getResource("/com/wordgames/music/winSFX.wav").toExternalForm());
+    Media finishSFX = new Media(getClass().getResource("/com/wordgames/music/Finish.wav").toExternalForm());
 
     @FXML
     private Pane background;
@@ -201,7 +201,7 @@ public class WordLadderController {
     }
 
     void initialize() {
-        Theme.setTheme(Theme.currentTheme, background);
+        Theme.setTheme(Theme.currentTheme, background, false);
         muteButton.setText((Theme.muted ? "Unmute" : "Mute") + " music");
         Button nextButton = (Button)winDialog.lookupButton(ButtonType.NEXT),
         cancelButton = (Button)winDialog.lookupButton(ButtonType.FINISH),
