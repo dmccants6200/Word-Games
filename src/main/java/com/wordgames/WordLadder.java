@@ -7,6 +7,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -25,10 +26,12 @@ public class WordLadder {
      * @return list of all words at specific difficulty
      */
     public static String[] getWordList(int difficulty) {
+        // Find correct for difficulty
         Path filePath = Paths.get(System.getProperty("user.dir"), "WordBanks\\" + (difficulty == 0 ? "easy" : (difficulty == 1 ? "medium" : "hard")) + ".txt");
         
         List<String> lines = new ArrayList<>();
 
+        // Find all correctly formatted words in the list
         try (BufferedReader br = Files.newBufferedReader(filePath)) {
             List<String> allLines = br.readAllLines();
 
@@ -48,25 +51,6 @@ public class WordLadder {
     }
 
     /** 
-     * Checks if two strings are one letter apart.
-     * 
-     * @param s1 first string
-     * @param s2 second string
-     * @return whether or not the two words are one letter apart 
-     */
-    private static boolean oneLetterOff(String s1, String s2) {
-        boolean oneOff = false;
-        for (int i = 0; i < s1.length(); i++)
-            if (s1.charAt(i) != s2.charAt(i)) {
-                if (oneOff) return false; // More than one difference
-                
-                oneOff = true;
-            }
-        
-        return oneOff; // Must be exactly one difference
-    }
-
-    /** 
      * Finds all pairs of words at a specified difficulty that are one letter apart from each other.
      * 
      * @param difficulty specified difficulty
@@ -74,17 +58,31 @@ public class WordLadder {
      */
     public static String[] getPairs(int difficulty) {
         String[] words = getWordList(difficulty);
+
+        Set<String> wordSet = new HashSet<>(Arrays.asList(words));
         List<String> pairs = new ArrayList<>();
 
-        for (String word1 : words) 
-            for (String word2 : words) {
-                if (word1.equals(word2)) continue;
-                if (!oneLetterOff(word1, word2)) continue;
+        // Loop through each word, checking if a one letter off variation exists
+        for (String word : words) {
+            char[] chars = word.toCharArray();
 
-                pairs.add(word1 + ":" + word2);
+            for (int i = 0; i < chars.length; i++) {
+                char original = chars[i];
+
+                for (char c = 'a'; c <= 'z'; c++) {
+                    if (c == original) continue;
+
+                    chars[i] = c;
+                    String variation = new String(chars);
+
+                    if (wordSet.contains(variation)) pairs.add(word + ":" + variation);
+                }
+
+                chars[i] = original;
             }
-        
-        return pairs.toArray(new String[0]); 
+        }
+
+        return pairs.toArray(new String[0]);
     }
 
     /** 

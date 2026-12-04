@@ -25,12 +25,15 @@ public class App extends Application {
      */
     @Override
     public void start(@SuppressWarnings("exports") Stage primaryStage) throws IOException {
+        // Change application icon to a custom one
         Image icon = new Image(getClass().getResourceAsStream("/com/wordgames/images/WordGamesIcon.png"));
         primaryStage.getIcons().add(icon);
         
+        // Load main menu
         FXMLLoader mainUI = new FXMLLoader(App.class.getResource("UI.fxml"));
         Scene scene = new Scene(mainUI.load(), 1280, 720);
         
+        // Ensure application closes when window is closed
         primaryStage.setOnCloseRequest(new EventHandler<WindowEvent>() {
             @Override
             public void handle(WindowEvent event) {
@@ -44,6 +47,7 @@ public class App extends Application {
             }
         });
 
+        // Toggle fullscreen when F11 is pressed
         primaryStage.addEventHandler(KeyEvent.KEY_PRESSED, new EventHandler<KeyEvent>() {
             @Override
             public void handle(KeyEvent event) {
@@ -52,6 +56,7 @@ public class App extends Application {
             }
         });
 
+        // Customize window before displaying
         primaryStage.setFullScreenExitHint("Press F11 to enter and exit fullscreen");
         primaryStage.setFullScreen(true);
         primaryStage.setTitle("Word Games");

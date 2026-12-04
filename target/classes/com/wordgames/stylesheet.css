@@ -16,7 +16,7 @@
 }
 
 .header1 {
-    -fx-font-size: 70px;
+    -fx-font-size: 80px;
     -fx-font-family: "Grime Slime";
     -fx-text-align: center;
     -fx-text-overrun: ellipsis;
@@ -30,8 +30,12 @@
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.75), 4,0,0,1 );
 }
 
+.header2 .text {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.75), 2,0,0,1 );
+}
+
 .header2 {
-    -fx-font-size: 55px;
+    -fx-font-size: 60px;
     -fx-font-family: "Grime Slime";
     -fx-text-align: center;
     -fx-text-overrun: ellipsis;

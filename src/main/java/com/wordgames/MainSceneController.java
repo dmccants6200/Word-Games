@@ -74,7 +74,7 @@ public class MainSceneController {
      */
     @FXML
     void openGameSelect() {
-        DIFFICULTY = easyButton.isSelected() ? 0 : (mediumButton.isSelected() ? 1 : 2);
+        DIFFICULTY = easyButton.isSelected() ? 0 : (mediumButton.isSelected() ? 1 : 2); // Change difficulty based on selected button
 
         difficultyMenu.setVisible(false);
         gameSelectMenu.setVisible(true);
@@ -162,12 +162,14 @@ public class MainSceneController {
         Theme.setTheme(Theme.currentTheme, background, false);
         muteButton.setText((Theme.muted ? "Unmute" : "Mute") + " Music");
 
+        // Handle theme button presses
         for (Node button : themes.getChildren())
             ((Button)button).setOnAction(event -> {
                 Theme.setTheme(((Button)button).getText(), background, true);
                 muteButton.setText("Mute Music");
             });
 
+        // Make it so that columns cannot be dragged
         wordLadderTable.getColumns().forEach(column -> column.setReorderable(false));
         jumbleTable.getColumns().forEach(column -> column.setReorderable(false));
 
@@ -189,6 +191,7 @@ public class MainSceneController {
         ObservableList<String[]> wordLadderData = FXCollections.observableArrayList();
         ObservableList<String[]> jumbleData = FXCollections.observableArrayList();
 
+        // Read corresponding text files and populate tables
         try (BufferedReader br = Files.newBufferedReader(Paths.get(System.getProperty("user.dir"), "Leaderboards\\wordladder.txt"))) {
             List<String> allLines = br.readAllLines();
 
@@ -253,27 +256,32 @@ public class MainSceneController {
      */
     @FXML
     void startWordLadder(ActionEvent event) throws IOException {
+        // Set up Word Ladder UI
         FXMLLoader wordLadderUI = new FXMLLoader(App.class.getResource("wordLadder.fxml"));
         double x = ((Node)event.getSource()).getScene().getWidth(), y = ((Node)event.getSource()).getScene().getHeight();
         
         Scene scene = new Scene(wordLadderUI.load(), x, y);
 
+        // Set up scene camera
         PerspectiveCamera camera = new PerspectiveCamera();
         camera.setFieldOfView(45);
 
         scene.setCamera(camera);
 
+        // Configure game
         WordLadderController ladderController = wordLadderUI.getController();
         ladderController.initialize();
         ladderController.setDifficulty(DIFFICULTY);
         ladderController.initializeWordLadder();
 
+        // Check when a letter or backspace is pressed
         scene.setOnKeyPressed(keyEvent -> {
             if (!(keyEvent.getCode().isLetterKey() || keyEvent.getCode().toString().equals("BACK_SPACE"))) return;
 
             ladderController.insertLetter(keyEvent.getCode().toString());
         });
 
+        // Customize window before displaying
         Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
         Boolean fullscreen = stage.isFullScreen();
         stage.setTitle("Word Games: Word Ladder");
@@ -291,27 +299,32 @@ public class MainSceneController {
      */
     @FXML
     void startJumble(ActionEvent event) throws IOException {
+        // Set up Jumble UI
         FXMLLoader jumbleUI = new FXMLLoader(App.class.getResource("jumble.fxml"));
         double x = ((Node)event.getSource()).getScene().getWidth(), y = ((Node)event.getSource()).getScene().getHeight();
 
         Scene scene = new Scene(jumbleUI.load(), x, y);
 
+        // Set up scene camera
         PerspectiveCamera camera = new PerspectiveCamera();
         camera.setFieldOfView(45);
 
         scene.setCamera(camera);
 
+        // Configure game
         JumbleController jumbleController = jumbleUI.getController();
         jumbleController.initialize();
         jumbleController.setDifficulty(DIFFICULTY);
         jumbleController.initializeJumble();
 
+        // Check when a letter, arrow key, or backspace is pressed
         scene.setOnKeyPressed(keyEvent -> {
             if (!(keyEvent.getCode().isLetterKey() || keyEvent.getCode().toString().equals("BACK_SPACE") || keyEvent.getCode().isArrowKey())) return;
             
             jumbleController.insertLetter(keyEvent.getCode().toString());
         });
 
+        // Customize window before displaying
         Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
         Boolean fullscreen = stage.isFullScreen();
         stage.setTitle("Word Games: Jumble");

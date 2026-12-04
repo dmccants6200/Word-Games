@@ -1,7 +1,6 @@
 package com.wordgames;
 
 import java.io.BufferedWriter;
-//import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -53,6 +52,7 @@ import javafx.scene.media.MediaPlayer;
 public class JumbleController {
     ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
 
+    // Load sound effects
     Media correctSFX = new Media(getClass().getResource("/com/wordgames/music/winSFX.wav").toExternalForm());
     Media finishSFX = new Media(getClass().getResource("/com/wordgames/music/Finish.wav").toExternalForm());
 
@@ -94,14 +94,17 @@ public class JumbleController {
      */
     @FXML
     void exitToMenu(ActionEvent event) throws IOException {
-        if (initializing) return;
+        if (initializing) return; // Don't exit if game still loading
         timeline.stop();
         timeline = null;
+
+        // Load main menu 
         FXMLLoader mainUI = new FXMLLoader(App.class.getResource("UI.fxml"));
         double x = ((Node)event.getSource()).getScene().getWidth(), y = ((Node)event.getSource()).getScene().getHeight();
 
         Scene scene = new Scene(mainUI.load(), x, y);
 
+        // Customize window before displaying
         Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
         Boolean fullscreen = stage.isFullScreen();
         stage.setTitle("Word Games");
@@ -128,6 +131,7 @@ public class JumbleController {
 
         Path filePath = Paths.get(System.getProperty("user.dir"), "Leaderboards\\jumble.txt");
 
+        // Load valid names and scores from Jumble leaderboard
         try {
             List<String> allLines = Files.readAllLines(filePath);
 
@@ -156,7 +160,17 @@ public class JumbleController {
             e.printStackTrace();
         }
 
+        // Prevent save button from being pressed again and close save dialog
         ((Button)winDialog.lookupButton(ButtonType.PREVIOUS)).setDisable(true);
+        initialsPane.setVisible(false);
+        winDialog.setVisible(true);
+    }
+
+    /**
+     * Closes initials dialog.
+     */
+    @FXML
+    void cancelInitials() {
         initialsPane.setVisible(false);
         winDialog.setVisible(true);
     }
@@ -177,10 +191,11 @@ public class JumbleController {
      * @param content content of dialog box
      */
     void scheduleDialog(String title, String content) {
+        // Customize DialogPane
         paneTitle.setText(title);
         paneContent.setText(content);
 
-        // Show DialogPane after 2 seconds 
+        // Show DialogPane after 2 seconds
         scheduler.schedule(() -> {
             winDialog.setVisible(true);
             gamePane.setEffect(blur);
@@ -192,7 +207,7 @@ public class JumbleController {
     }
 
     /** 
-     * Shows results of finished game.
+     * Blurs the background and shows results of finished game.
      */
     @FXML
     void showResults() {
@@ -265,7 +280,7 @@ public class JumbleController {
                         getBox(i).getStyleClass().add("failed");
 
                     animate(0, 0);
-                    new MediaPlayer(finishSFX).play(); // Play finish sound effect 
+                    new MediaPlayer(finishSFX).play(); // Play finish sound effect
                     scheduleDialog("Time's Up!", "You solved " + puzzlesSolved + " " + (puzzlesSolved == 1 ? "jumble." : "jumbles.") + "\nYou scored " + (puzzlesSolved * (20 + DIFFICULTY * 10)) + " points.");
                 }
             })
@@ -282,8 +297,9 @@ public class JumbleController {
      */
     public void setDifficulty(int difficulty) {
         DIFFICULTY = difficulty;
-        WORD_LENGTH = difficulty + 3;
+        WORD_LENGTH = difficulty + 3; // Easy: 3 letters, Medium: 4, Hard: 5
 
+        // Show correct Jumble and clue for difficulty
         easyJumble.setVisible(difficulty == 0);
         easyClue.setVisible(difficulty == 0);
         mediumJumble.setVisible(difficulty == 1);
@@ -341,11 +357,12 @@ public class JumbleController {
     // Runs when Jumble is started
     void initialize() {
         Theme.setTheme(Theme.currentTheme, background, false);
-        muteButton.setText((Theme.muted ? "Unmute" : "Mute") + " music");
+        muteButton.setText((Theme.muted ? "Unmute" : "Mute") + " Music");
         Button nextButton = (Button)winDialog.lookupButton(ButtonType.NEXT),
         cancelButton = (Button)winDialog.lookupButton(ButtonType.FINISH),
         initialsButton = (Button)winDialog.lookupButton(ButtonType.PREVIOUS);
         
+        // Initialize dialog buttons
         nextButton.setText("Retry");
         nextButton.setOnAction(event -> {
             initializeJumble();
@@ -389,11 +406,11 @@ public class JumbleController {
      * @return grid square at index
      */
     private Label getBox(int index) {
-        if (index / WORD_LENGTH <= WORD_LENGTH - 1) {
+        if (index / WORD_LENGTH <= WORD_LENGTH - 1) { // If a square in the main grid is selected
             GridPane grid = (GridPane)(Node)currentJumble.getChildren().get((index / WORD_LENGTH) * 2 + 1);
             
             return (Label)(Node)grid.getChildren().get((index % WORD_LENGTH) * 2);
-        } else
+        } else // If a square in the clue grid is selcted
             return (Label)(Node)currentClue.getChildren().get((index % WORD_LENGTH) * 2);
     }
 
@@ -405,6 +422,7 @@ public class JumbleController {
     private String getCircled() {
         String circledLetters = "";
 
+        // Loop through grid and combine all encircled letters to form a scrambled word 
         for (int i = 0; i < WORD_LENGTH * WORD_LENGTH; i++) {
             GridPane grid = (GridPane)(Node)currentJumble.getChildren().get((i / WORD_LENGTH) * 2 + 1);
             Circle circle = (Circle)(Node)grid.getChildren().get((i % WORD_LENGTH) * 2 + 1);
@@ -425,6 +443,7 @@ public class JumbleController {
     private Boolean allFilled() {
         Boolean filled = true;
 
+        // Loop through all squares and break if empty
         for (int i = 0; i < WORD_LENGTH * WORD_LENGTH; i++)
             if (getBox(i).getText().equals("")) {
                 filled = false;
@@ -440,17 +459,20 @@ public class JumbleController {
         String fullWord = "";
         Boolean invalid = false;
 
+        // Break if any invalid words are present
         for (int i = 0; i < WORD_LENGTH * WORD_LENGTH; i++) {
             if (!getBox(i).getStyleClass().contains("invalid")) continue;
 
             invalid = true; break;
         }
 
+        // Get entered word in final grid
         for (int i = 0; i < (currentClue.getChildren().size() / 2); i++) {
             Label box = (Label)(Node)currentClue.getChildren().get(i * 2);
             fullWord += box.getText().toLowerCase();
         }
 
+        // If any words are invalid, mark final grid invalid and return
         if ((!(set.contains(fullWord) && Jumble.areAnagrams(scrambledWord, fullWord)) || invalid) && allFilled() && fullWord.length() == WORD_LENGTH) {
             for (int i = 0; i < (currentClue.getChildren().size() / 2); i++) {
                 Label box = (Label)(Node)currentClue.getChildren().get(i * 2);
@@ -460,6 +482,7 @@ public class JumbleController {
             return;
         }
 
+        // If nothing is invalid, set letters in final grid to normal color
         for (int i = 0; i < (currentClue.getChildren().size() / 2); i++) {
             Label box = (Label)(Node)currentClue.getChildren().get(i * 2);
             box.getStyleClass().remove("invalid");
@@ -467,11 +490,13 @@ public class JumbleController {
     }
 
     private void checkGame() {
+        // If any word if invalid, return
         for (int i = 0; i < WORD_LENGTH * (WORD_LENGTH + 1); i++)
             if (getBox(i).getStyleClass().contains("invalid")) return;
         
         String typedClue = "";
 
+        // Combined typed letters in final grid to form a word
         for (int i = 0; i < (currentClue.getChildren().size() / 2); i++) {
             Label box = (Label)(Node)currentClue.getChildren().get(i * 2);
             typedClue += box.getText().toLowerCase();
@@ -479,20 +504,24 @@ public class JumbleController {
 
         if (!typedClue.equals(correctAnswer)) return;
 
+        // Award points
         won = true;
         timeline.stop();
         puzzlesSolved += 1;
         currentScore += 20 + DIFFICULTY * 10;
         score.setText("Score: " + Integer.toString(currentScore));
 
+        // Set all square borders to green
         for (int i = 0; i < WORD_LENGTH * (WORD_LENGTH + 1); i++)
             getBox(i).getStyleClass().add("correct");
         
         // Play the sound
         new MediaPlayer(correctSFX).play();
 
+        // Reset tilt
         animate(0, 0);
 
+        // Start next round after two seconds
         scheduler.schedule(() -> Platform.runLater(() -> {
             initializeJumble();
             timeline.play();
@@ -503,6 +532,7 @@ public class JumbleController {
      * Clears game of Jumble and starts a new round.
      */
     public void initializeJumble() {
+        // Remove all blurs and start initializing 
         initializing = true;
         winDialog.setVisible(false);
         helpButton.setVisible(true);
@@ -516,6 +546,7 @@ public class JumbleController {
         setSelected(0);
         wordList = WordLadder.getWordList(DIFFICULTY);
 
+        // Clear all text and border effects, and remove all circles
         for (int i = 0; i < WORD_LENGTH * (WORD_LENGTH + 1); i++) {
             getBox(i).getStyleClass().remove("selected");
             getBox(i).getStyleClass().remove("correct");
@@ -552,6 +583,7 @@ public class JumbleController {
         List<String> selectedWords = new ArrayList<>();
         int[] lettersContained = new int[answer.length()];
 
+        // Put a scrambled word on each row of the main grid and circle the letter that is part of the final word
         for (int i = 0; i < answer.length(); i++) {
             letters[i] = Character.toString(answer.charAt(i));
             String randomWord;
@@ -590,16 +622,18 @@ public class JumbleController {
      * @param key the key pressed
      */
     public void insertLetter(String key) {
-        if (initializing || won || timeLeft <= 0) return;
+        if (initializing || won || timeLeft <= 0) return; // Don't run if game is starting, game is won, or time is up
 
-        if (key.equals("BACK_SPACE")) { // backspace pressed
+        if (key.equals("BACK_SPACE")) { // Backspace pressed
             GridPane grid = (GridPane)(Parent)getBox(selected).getParent();
 
+            // Clear word text effects
             for (int i = 0; i < (grid.getChildren().size() / 2); i++) {
                 Label box = (Label)(Node)grid.getChildren().get(i * 2);
                 box.getStyleClass().remove("invalid");
             }
 
+            // Move selection correctly
             if (getBox(selected).getText().equals("") && selected != 0) {
                 getBox(selected).getStyleClass().remove("selected");
                     
@@ -619,19 +653,20 @@ public class JumbleController {
             
             getBox(selected).setText("");
             checkClue();
-        } else if (key.length() == 1) { // letter key pressed
+        } else if (key.length() == 1) { // Letter key pressed
             getBox(selected).setText(key.toUpperCase());
 
             GridPane grid = (GridPane)(Parent)getBox(selected).getParent();
             String scrambledWord;
 
-            if (selected / WORD_LENGTH <= WORD_LENGTH - 1)
+            if (selected / WORD_LENGTH <= WORD_LENGTH - 1) // If main grid is selected
                 scrambledWord = ((Label)(Node)currentJumble.getChildren().get((selected / WORD_LENGTH) * 2)).getText().toLowerCase();
-            else
+            else // If clue grid is selected
                 scrambledWord = getCircled();
 
             String fullWord = "";
 
+            // Form full word typed in row
             for (int i = 0; i < (grid.getChildren().size() / 2); i++) {
                 Label box = (Label)(Node)grid.getChildren().get(i * 2);
                 fullWord += box.getText().toLowerCase();
@@ -639,6 +674,7 @@ public class JumbleController {
 
             Set<String> set = new HashSet<>(Arrays.asList(wordList));
 
+            // Change text color
             if (grid != currentClue || (grid == currentClue && allFilled())) {
                 for (int i = 0; i < (grid.getChildren().size() / 2); i++) {
                     Label box = (Label)(Node)grid.getChildren().get(i * 2);
@@ -660,7 +696,7 @@ public class JumbleController {
                     
             setSelected(selected + 1);
             getBox(selected).getStyleClass().add("selected");
-        } else { // arrow key pressed
+        } else { // Arrow key pressed
             switch (key) {
                 case "UP":
                     if (selected / WORD_LENGTH == 0) return;

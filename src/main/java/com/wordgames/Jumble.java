@@ -22,6 +22,7 @@ public class Jumble {
      * @return list of all valid jumbles.
      */
     public static String[] generateJumble(int difficulty) {
+        // Location of Jumble text file
         Path filePath = Paths.get(System.getProperty("user.dir"), "JumbleClues\\" + (difficulty == 0 ? "easy" : (difficulty == 1 ? "medium" : "hard")) + ".txt");
 
         List<String> lines = new ArrayList<>();

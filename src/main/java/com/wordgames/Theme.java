@@ -1,9 +1,5 @@
 package com.wordgames;
 
-//import java.io.File;
-//import java.util.ArrayList;
-//import java.util.List;
-
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 import javafx.scene.media.MediaPlayer;
@@ -31,6 +27,7 @@ public class Theme {
      * @param audioName name of audio
      */
     public static void play(String audioName, boolean forceUnmute) {
+        // Stop audio unless already playing and not muted or not forcible unmuted
         if (player != null) {
             if (audioName.equals(currentTheme) && (!muted || !forceUnmute)) return;
 
@@ -38,6 +35,7 @@ public class Theme {
             player.dispose();
         }
 
+        // Find audio file and play
         Media media = new Media(Theme.class.getResource("/com/wordgames/music/" + audioName + ".wav").toExternalForm());        
         player = new MediaPlayer(media);
         player.setCycleCount(MediaPlayer.INDEFINITE);
@@ -56,6 +54,7 @@ public class Theme {
         play(theme, forceUnmute);
         currentTheme = theme;
 
+        // Find desired image and set as background
         BackgroundImage backgroundImage = new BackgroundImage(
             new Image(Theme.class.getResource("/com/wordgames/images/" + theme + "/" + theme + "0.png").toExternalForm(), 0, 0, true, true),
             BackgroundRepeat.NO_REPEAT,

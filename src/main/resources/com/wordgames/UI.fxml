@@ -133,7 +133,7 @@
                               <Button fx:id="playWordLadder" mnemonicParsing="false" onAction="#startWordLadder" stylesheets="@stylesheet.css" text="Play Word Ladder" />
                            </children>
                            <padding>
-                              <Insets left="5.0" right="5.0" top="5.0" />
+                              <Insets left="5.0" right="2.5" top="5.0" />
                            </padding>
                            <BorderPane.margin>
                               <Insets />
@@ -257,11 +257,11 @@
                      <bottom>
                         <VBox alignment="CENTER" fillWidth="false" spacing="5.0" BorderPane.alignment="CENTER">
                            <children>
-                              <Label styleClass="instructions" text="Easy: 1:30 and +20 points per ladder, Medium: 3:00 and +30 points per ladder, Hard: 4:30 and +40 points per ladder. Solve as many ladders as you can before the time runs out." textAlignment="CENTER" wrapText="true" />
+                              <Label styleClass="instructions" text="Easy: 1:30 and +20 points per jumble, Medium: 3:00 and +30 points per jumble, Hard: 4:30 and +40 points per jumble. Solve as many jumbles as you can before the time runs out." textAlignment="CENTER" wrapText="true" />
                               <Button fx:id="playJumble" mnemonicParsing="false" onAction="#startJumble" stylesheets="@stylesheet.css" text="Play Jumble" />
                            </children>
                            <padding>
-                              <Insets left="5.0" right="5.0" top="5.0" />
+                              <Insets left="2.5" right="5.0" top="5.0" />
                            </padding>
                         </VBox>
                      </bottom>
@@ -409,6 +409,9 @@
                </padding>
             </HBox>
          </bottom>
+         <top>
+            <Label styleClass="header1" stylesheets="@stylesheet.css" text="Credits" BorderPane.alignment="CENTER" />
+         </top>
       </BorderPane>
    </children>
 </AnchorPane>

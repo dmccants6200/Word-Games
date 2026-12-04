@@ -825,21 +825,14 @@
          <center>
             <StackPane pickOnBounds="false" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                <children>
-                  <BorderPane fx:id="initialsPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" pickOnBounds="false" prefHeight="85.0" prefWidth="175.0" styleClass="initial-pane" visible="false">
+                  <BorderPane fx:id="initialsPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" pickOnBounds="false" prefHeight="125.0" prefWidth="181.0" styleClass="initial-pane" visible="false">
                      <center>
                         <TextField fx:id="initialsField" alignment="CENTER" BorderPane.alignment="CENTER">
                            <BorderPane.margin>
-                              <Insets bottom="5.0" left="5.0" right="5.0" />
+                              <Insets bottom="7.0" left="7.0" right="7.0" />
                            </BorderPane.margin>
                         </TextField>
                      </center>
-                     <right>
-                        <Button fx:id="enterInitials" disable="true" mnemonicParsing="false" onAction="#enterInitials" text="Enter" BorderPane.alignment="CENTER">
-                           <BorderPane.margin>
-                              <Insets bottom="5.0" right="5.0" />
-                           </BorderPane.margin>
-                        </Button>
-                     </right>
                      <top>
                         <Label styleClass="initial-label" text="Enter Initials" BorderPane.alignment="CENTER">
                            <font>
@@ -847,6 +840,27 @@
                            </font>
                         </Label>
                      </top>
+                     <bottom>
+                        <BorderPane maxHeight="-Infinity" minHeight="-Infinity" prefHeight="43.0" BorderPane.alignment="CENTER">
+                           <right>
+                              <Button fx:id="enterInitials" disable="true" mnemonicParsing="false" onAction="#enterInitials" text="Enter" BorderPane.alignment="CENTER">
+                                 <BorderPane.margin>
+                                    <Insets left="3.5" right="7.0" />
+                                 </BorderPane.margin>
+                              </Button>
+                           </right>
+                           <left>
+                              <Button fx:id="cancelInitials" mnemonicParsing="false" onAction="#cancelInitials" text="Cancel" BorderPane.alignment="CENTER">
+                                 <BorderPane.margin>
+                                    <Insets left="7.0" right="3.5" />
+                                 </BorderPane.margin>
+                              </Button>
+                           </left>
+                           <BorderPane.margin>
+                              <Insets bottom="7.0" />
+                           </BorderPane.margin>
+                        </BorderPane>
+                     </bottom>
                   </BorderPane>
                   <DialogPane fx:id="winDialog" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" pickOnBounds="false" prefHeight="190.0" prefWidth="320.0" stylesheets="@stylesheet.css" visible="false">
                      <content>
